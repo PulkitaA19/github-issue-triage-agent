@@ -1,0 +1,38 @@
+[
+  {
+    "name": "critical_security_sql_injection",
+    "payload": {
+      "title": "SQL Injection vulnerability in user login endpoint /api/v1/auth/login",
+      "body": "Passing ' OR 1=1; -- in the password parameter bypasses authentication completely. Verified in production environment.",
+      "author": "whitehat-sec",
+      "repository": "acme-inc/backend-api"
+    }
+  },
+  {
+    "name": "standard_api_bug_missing_steps",
+    "payload": {
+      "title": "500 Internal Server Error when fetching user profile without avatar",
+      "body": "When a user registers without uploading a photo, GET /api/v1/users/me returns a 500 error instead of default avatar URL.",
+      "author": "developer-john",
+      "repository": "acme-inc/backend-api"
+    }
+  },
+  {
+    "name": "minor_docs_fix",
+    "payload": {
+      "title": "Typo in README install guide step 2",
+      "body": "Step 2 says pip intsall instead of pip install.",
+      "author": "new-contributor",
+      "repository": "acme-inc/backend-api"
+    }
+  },
+  {
+    "name": "vague_ambiguous_report",
+    "payload": {
+      "title": "The app is not working",
+      "body": "I clicked on something and it failed. Please fix it.",
+      "author": "casual-user",
+      "repository": "acme-inc/backend-api"
+    }
+  }
+]
