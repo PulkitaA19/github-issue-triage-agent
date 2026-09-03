@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Issue Triage Console</title>
+    <link rel="stylesheet" href="/static/style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="layout">
+    <header class="navbar">
+        <div class="brand">
+            <span class="status-indicator"></span>
+            <span class="title">TriageAgent</span>
+            <span class="tag">local dev</span>
+        </div>
+        <div class="meta">
+            <span id="model-indicator">Model: loading...</span>
+        </div>
+    </header>
+
+    <main class="grid">
+        <!-- Input Column -->
+        <section class="panel">
+            <div class="panel-header">
+                <h2>Simulate Incoming Issue</h2>
+                <span class="subtext">Send an issue to the triage pipeline</span>
+            </div>
+
+            <div class="quick-samples">
+                <label>Load scenario:</label>
+                <div class="button-group">
+                    <button type="button" class="btn-chip" data-sample="security">Security Bug</button>
+                    <button type="button" class="btn-chip" data-sample="api_bug">API 500</button>
+                    <button type="button" class="btn-chip" data-sample="vague">Vague Question</button>
+                </div>
+            </div>
+
+            <form id="triage-form">
+                <div class="form-row">
+                    <div class="field flex-2">
+                        <label for="title">Title</label>
+                        <input type="text" id="title" required placeholder="e.g. Memory leak during large file upload" />
+                    </div>
+                    <div class="field flex-1">
+                        <label for="author">Author</label>
+                        <input type="text" id="author" value="developer-alex" />
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="repository">Repository</label>
+                    <input type="text" id="repository" value="acme-corp/api-gateway" />
+                </div>
+
+                <div class="field">
+                    <label for="body">Issue Description</label>
+                    <textarea id="body" rows="6" required placeholder="Paste full issue description, logs, or reproduction steps..."></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" id="submit-btn" class="btn-primary">
+                        Run Triage
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Output Column -->
+        <section class="panel">
+            <div class="panel-header">
+                <h2>Triage Assessment</h2>
+                <span class="subtext" id="latency-text">Awaiting input</span>
+            </div>
+
+            <div id="empty-state" class="empty-state">
+                <p>Submit an issue or pick a scenario to view real-time categorization and responses.</p>
+            </div>
+
+            <div id="result-view" class="result-view hidden">
+                <div class="badges-row">
+                    <div class="badge-group">
+                        <span class="label-title">Type</span>
+                        <span id="badge-type" class="badge">--</span>
+                    </div>
+                    <div class="badge-group">
+                        <span class="label-title">Severity</span>
+                        <span id="badge-severity" class="badge">--</span>
+                    </div>
+                    <div class="badge-group">
+                        <span class="label-title">Component</span>
+                        <span id="badge-component" class="badge">--</span>
+                    </div>
+                </div>
+
+                <div class="field-display">
+                    <span class="label-title">Generated GitHub Labels</span>
+                    <div id="labels-container" class="labels-list"></div>
+                </div>
+
+                <div class="field-display">
+                    <span class="label-title">Maintainer Reasoning</span>
+                    <p id="reasoning-text" class="content-box"></p>
+                </div>
+
+                <div class="field-display">
+                    <span class="label-title">Draft Maintainer Reply</span>
+                    <div id="reply-text" class="content-box comment-box"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
